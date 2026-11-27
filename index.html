@@ -329,7 +329,7 @@ async function loadData(){
 }
 function render(){
   $("peopleCount").textContent=people.length;
-  $("giftCount").textContent=gifts.length;
+  $("giftCount").textContent=gifts.filter(g=>g.personId).length;
   $("boughtCount").textContent=gifts.filter(g=>g.status==="Bought").length;
   const holder=$("people"); holder.innerHTML="";
   if(!people.length) holder.innerHTML='<div class="empty">No people added yet. Add someone to get started.</div>';
