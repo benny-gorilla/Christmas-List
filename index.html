@@ -52,7 +52,6 @@
     label{display:block;font-size:12px;font-weight:700;color:#59665d;margin:11px 0 5px}
     input[type=text],textarea,select{width:100%;border:1px solid #deded4;border-radius:10px;padding:11px;background:white;color:var(--ink);outline-color:var(--gold)}
     textarea{min-height:70px;resize:vertical}
-select option.gift-outstanding{background:#fce4ec;color:#8e3157}
     .form-actions{display:flex;gap:8px;margin-top:14px}
     .notice{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0}
     .error{color:#a33d42}.success{color:var(--green)}
@@ -339,7 +338,7 @@ function render(){
     const list=gifts.filter(g=>g.personId===p.id), bought=list.filter(g=>g.status==="Bought").length;
     const expanded=expandedPersonId===p.id;
     const card=document.createElement("article"); card.className="person"+(expanded?" expanded":"");
-    card.innerHTML=`<button class="person-toggle" type="button" aria-expanded="${expanded}" aria-label="${escapeHtml(p.name)}, ${bought} gifts bought"><div class="avatar">${escapeHtml(p.name.trim().charAt(0).toUpperCase())}</div><div class="person-main"><div class="person-name">${escapeHtml(p.name)}</div><div class="person-sub">${bought}/${list.length} gifts bought</div></div><span class="person-chevron" aria-hidden="true">⌄</span></button><div class="person-details"><div class="progress"><i style="width:${list.length?bought/list.length*100:0}%"></i></div><div class="gift-list"></div><button class="btn secondary" style="margin-top:12px" data-action="add-gift">+ Add gift</button><div class="person-actions"><button class="small-btn" title="Edit person" data-action="edit-person">✎ Edit</button><button class="small-btn" title="Delete person" data-action="delete-person">× Delete</button></div></div>`;
+    card.innerHTML=`<button class="person-toggle" type="button" aria-expanded="${expanded}" aria-label="${escapeHtml(p.name)}, ${bought} gifts bought"><div class="avatar">${escapeHtml(p.name.trim().charAt(0).toUpperCase())}</div><div class="person-main"><div class="person-name">${escapeHtml(p.name)}${list.length>bought?" 🎯":""}</div><div class="person-sub">${bought}/${list.length} gifts bought</div></div><span class="person-chevron" aria-hidden="true">⌄</span></button><div class="person-details"><div class="progress"><i style="width:${list.length?bought/list.length*100:0}%"></i></div><div class="gift-list"></div><button class="btn secondary" style="margin-top:12px" data-action="add-gift">+ Add gift</button><div class="person-actions"><button class="small-btn" title="Edit person" data-action="edit-person">✎ Edit</button><button class="small-btn" title="Delete person" data-action="delete-person">× Delete</button></div></div>`;
     card.querySelector(".person-toggle").onclick=()=>{
       expandedPersonId=expanded?null:p.id;
       render();
@@ -372,7 +371,7 @@ function giftElement(g){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function openPersonForm(p=null){editingPerson=p?.id||null;$("personFormTitle").textContent=p?"Edit person":"Add a person";$("personName").value=p?.name||"";showOnly("personForm");}
-function openGiftForm(personId=null,g=null){editingGift=g?.id||null;$("giftFormTitle").textContent=g?"Edit gift":"Add a gift";$("giftName").value=g?.name||"";$("giftNotes").value=g?.notes||"";const s=$("giftPerson");s.innerHTML='<option value="">Unallocated</option>';people.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=(gifts.some(g=>g.personId===p.id&&g.status!=="Bought")?"🎯 ":"")+p.name;s.appendChild(o)});s.value=g?g.personId:(personId||"");showOnly("giftForm");}
+function openGiftForm(personId=null,g=null){editingGift=g?.id||null;$("giftFormTitle").textContent=g?"Edit gift":"Add a gift";$("giftName").value=g?.name||"";$("giftNotes").value=g?.notes||"";const s=$("giftPerson");s.innerHTML='<option value="">Unallocated</option>';people.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;s.appendChild(o)});s.value=g?g.personId:(personId||"");showOnly("giftForm");}
 function showOnly(id){$("app").classList.add("hidden");$("personForm").classList.add("hidden");$("giftForm").classList.add("hidden");$(id).classList.remove("hidden");}
 function closeForms(){$("personForm").classList.add("hidden");$("giftForm").classList.add("hidden");$("app").classList.remove("hidden");}
 async function savePerson(){
