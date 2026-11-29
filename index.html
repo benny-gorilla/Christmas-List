@@ -372,14 +372,7 @@ function giftElement(g){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function openPersonForm(p=null){editingPerson=p?.id||null;$("personFormTitle").textContent=p?"Edit person":"Add a person";$("personName").value=p?.name||"";showOnly("personForm");}
-function openGiftForm(personId=null,g=null){editingGift=g?.id||null;$("giftFormTitle").textContent=g?"Edit gift":"Add a gift";$("giftName").value=g?.name||"";$("giftNotes").value=g?.notes||"";const s=$("giftPerson");s.innerHTML='<option value="">Unallocated</option>';people.forEach(p=>{
-  const o=document.createElement("option");
-  o.value=p.id;
-  o.textContent=p.name;
-  const outstanding=gifts.some(g=>g.personId===p.id&&g.status!=="Bought");
-  if(outstanding)o.className="gift-outstanding";
-  s.appendChild(o)
-});s.value=g?g.personId:(personId||"");showOnly("giftForm");}
+function openGiftForm(personId=null,g=null){editingGift=g?.id||null;$("giftFormTitle").textContent=g?"Edit gift":"Add a gift";$("giftName").value=g?.name||"";$("giftNotes").value=g?.notes||"";const s=$("giftPerson");s.innerHTML='<option value="">Unallocated</option>';people.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;if(gifts.some(g=>g.personId===p.id&&g.status!=="Bought"))o.style.backgroundColor="#fce4ec";o.style.color="#8e3157";s.appendChild(o)});s.value=g?g.personId:(personId||"");showOnly("giftForm");}
 function showOnly(id){$("app").classList.add("hidden");$("personForm").classList.add("hidden");$("giftForm").classList.add("hidden");$(id).classList.remove("hidden");}
 function closeForms(){$("personForm").classList.add("hidden");$("giftForm").classList.add("hidden");$("app").classList.remove("hidden");}
 async function savePerson(){
